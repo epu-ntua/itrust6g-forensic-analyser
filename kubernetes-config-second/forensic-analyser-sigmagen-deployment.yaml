@@ -1,0 +1,80 @@
+# The LLM (Qwen3-1.7B-SigmaRL) is served by the shared Ollama (LLM_PROVIDER=ollama):
+# no model download and no model volume here. The Ollama side loads
+# sigmagen/models/gguf/Qwen3-1.7B-SigmaRL-Q8_0.gguf with its Modelfile (see
+# sigmagen_model_changes.md). Local docker-compose still runs the model in-process
+# (LLM_PROVIDER=local, MODEL_DOWNLOAD.md).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    io.kompose.service: forensic-analyser-sigmagen
+  name: forensic-analyser-sigmagen
+spec:
+  # Image pull only (no model download); keep >= the CI rollout timeout.
+  progressDeadlineSeconds: 900
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: forensic-analyser-sigmagen-service
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        io.kompose.service: forensic-analyser-sigmagen-service
+    spec:
+      imagePullSecrets:
+        - name: forensics-registry-secret
+      containers:
+        - env:
+            - name: LLM_PROVIDER
+              value: 'ollama'
+            # The AI router (OpenAI-compatible, /v1) in front of the shared Ollama; the API
+            # key (OLLAMA_API_KEY) comes from sigmagen-llm-secret below. The model name is the
+            # one the router lists (GET /v1/models).
+            - name: OLLAMA_URL
+              value: 'https://router.ai.pdmfc.com/v1'
+            - name: OLLAMA_MODEL
+              value: 'qwen3-1.7b-sigmarl'
+            - name: OLLAMA_KEEP_ALIVE
+              value: '30m'
+            - name: SIGMAGEN_DATA_DIR
+              value: '/app/data'
+            # Case folders read by POST /generate/case (shared with fastapi)
+            - name: SIGMAGEN_CASES_DIR
+              value: '/data/cases'
+          # OLLAMA_API_KEY, created by the CI deploy job from the GitLab CI/CD variable
+          # of the same name. Optional: the pod starts without it (requests then get 401).
+          envFrom:
+            - secretRef:
+                name: sigmagen-llm-secret
+                optional: true
+          image: IMAGE_NAME_SIGMAGEN
+          name: forensic-analyser-sigmagen
+          ports:
+            - containerPort: 8000
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            # No LLM in the pod any more: the embedder (all-MiniLM-L6-v2), ChromaDB
+            # and the API. Was 8Gi/10Gi with the in-process model.
+            requests:
+              cpu: "500m"
+              memory: 2Gi
+            limits:
+              memory: 3Gi
+          volumeMounts:
+            # Same RWX PVC fastapi mounts at /app/DataProcessing; /generate/case
+            # writes output/sigma/ into the case, so it is not read-only.
+            - mountPath: /data/cases
+              name: data-processing
+      restartPolicy: Always
+      volumes:
+        - name: data-processing
+          persistentVolumeClaim:
+            claimName: data-processing

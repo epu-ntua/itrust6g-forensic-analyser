@@ -1,0 +1,25 @@
+{
+  "id": 11,
+  "type": "text",
+  "title": "TEST",
+  "gridPos": {
+    "x": 0,
+    "y": 0,
+    "h": 8,
+    "w": 12
+  },
+  "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+  },
+  "pluginVersion": "12.2.0",
+  "options": {
+    "mode": "html",
+    "code": {
+      "language": "plaintext",
+      "showLineNumbers": false,
+      "showMiniMap": false
+    },
+    "content": "<div id=\"test-div\">Sanitization is ON</div>\n<script>\n  document.getElementById('test-div').innerHTML = 'Sanitization is OFF (Active)';\n  document.getElementById('test-div').style.color = 'green';\n</script>\n\n<script>\n  // 'this' in a Grafana Text panel script often refers to the panel context.\n  // We can find the closest panel container relative to where this script is.\n  const panelContainer = document.currentScript.closest('.panel-content');\n\n  if (panelContainer) {\n    // Correct way to apply !important in JavaScript\n    panelContainer.style.setProperty('background-color', '#ffffff', 'important');\n  }\n</script>"
+  }
+}

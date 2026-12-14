@@ -1,0 +1,23 @@
+# --extra-index-url https://download.pytorch.org/whl/cu130
+fastapi
+uvicorn
+python-dotenv
+elasticsearch
+elasticsearch-dsl
+httpx
+pandas
+pydantic
+pyshark
+requests
+transformers
+torch
+torchvision
+#torch --index-url https://download.pytorch.org/whl/cpu
+#torchvision --index-url https://download.pytorch.org/whl/cpu
+pika
+protobuf
+sentencepiece
+scikit-learn
+stix2
+seaborn
+matplotlib

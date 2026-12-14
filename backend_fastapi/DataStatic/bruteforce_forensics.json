@@ -1,0 +1,43 @@
+{
+  "type": "bundle",
+  "id": "bundle--cf20f99b-3ed2-4a9f-b4f1-d660a7fc8241",
+  "objects": [
+    [
+    {
+        "attacker_ip": "10.244.26.144",
+        "target_ip": "10.244.51.203",
+        "target_port": 10034,
+        "attack_type": "TCP Service Brute Force",
+        "confidence": "Medium",
+        "evidence": {
+            "stream_count": 183,
+            "duration": 300.03,
+            "rate_attempts_per_sec": 0.61
+        }
+    },
+    {
+        "attacker_ip": "10.244.51.192",
+        "target_ip": "10.244.26.146",
+        "target_port": 443,
+        "attack_type": "TCP Service Brute Force",
+        "confidence": "Medium",
+        "evidence": {
+            "stream_count": 3905,
+            "duration": 307.88,
+            "rate_attempts_per_sec": 12.68
+        }
+    },
+    {
+        "attacker_ip": "10.244.78.128",
+        "target_ip": "10.244.26.146",
+        "target_port": 443,
+        "attack_type": "TCP Service Brute Force",
+        "confidence": "Medium",
+        "evidence": {
+            "stream_count": 3905,
+            "duration": 307.96,
+            "rate_attempts_per_sec": 12.68
+        }
+    }
+]]
+    }

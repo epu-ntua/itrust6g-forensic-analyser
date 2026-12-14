@@ -1,0 +1,37 @@
+# SigmaGen - AI-powered Sigma rule generator
+# Core
+click==8.1.7
+python-dotenv==1.0.1
+PyYAML==6.0.2
+requests==2.32.3
+rich==13.7.1
+
+# Vector store & embeddings
+chromadb==0.5.3
+sentence-transformers==3.1.1
+# chromadb 0.5.x breaks on numpy 2
+numpy==1.26.4
+
+# LLM providers
+anthropic==0.34.0
+openai==1.40.0
+
+# Local, in-process models (LLM_PROVIDER=local)
+# torch arrives via sentence-transformers (the Dockerfile pre-installs the CPU wheel).
+# Qwen3 needs transformers>=4.51; accelerate is required for device_map.
+transformers==4.51.0
+accelerate==0.33.0
+#huggingface-hub==0.24.6
+
+# API layer
+fastapi==0.111.1
+uvicorn[standard]==0.30.3
+pydantic==2.8.2
+pydantic-settings==2.4.0
+
+# Testing
+pytest==8.3.2
+httpx==0.27.0
+
+# Optional: install sigma-cli for enhanced validation
+# pip install sigma-cli

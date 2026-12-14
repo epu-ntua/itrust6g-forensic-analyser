@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: C:\DevStuff\kompose.exe -f .\docker-compose-prod.yml convert
+    kompose.version: 1.37.0 (fb0539e64)
+  labels:
+    io.kompose.service: forensic-analyser-apps-service
+  name: forensic-analyser-apps-service
+  namespace: it6g
+spec:
+  ports:
+    # - name: "8000"
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+  selector:
+    io.kompose.service: forensic-analyser-apps-service
+  type: ClusterIP

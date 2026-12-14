@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: C:\DevStuff\kompose.exe -f .\docker-compose-prod.yml convert
+    kompose.version: 1.37.0 (fb0539e64)
+  labels:
+    io.kompose.service: forensic-analyser-grafana
+  name: forensic-analyser-grafana-service
+  namespace: it6g
+spec:
+  ports:
+    # - name: "3030"
+    - protocol: TCP
+      port: 3030
+      targetPort: 3000
+  selector:
+    io.kompose.service: forensic-analyser-grafana-service
+  type: ClusterIP

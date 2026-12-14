@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    io.kompose.service: unprocessed-data
+  name: unprocessed-data
+  namespace: it6g
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      # Test data sets (DataUnprocessed/wp4_grafana_data/<set>), downloaded by the
+      # backend from the package registry: ~4.3 GiB for the 7 current sets, plus room
+      # for new sets and the staging copy of the largest set while it is replaced.
+      storage: 10Gi

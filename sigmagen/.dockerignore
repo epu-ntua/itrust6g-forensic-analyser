@@ -1,0 +1,29 @@
+# Secrets / local config
+.env
+
+# LLM weights — mounted at /models at runtime, never baked in
+models/
+
+# Ingestion caches (only data/chroma is needed at runtime)
+data/attack/
+data/sigma/
+
+# Stray root-level data dirs
+attack/
+chroma/
+sigma/
+
+# Python / tooling
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+tests/
+docs/
+output/
+.git/
+.idea/
+.vscode/
+.DS_Store

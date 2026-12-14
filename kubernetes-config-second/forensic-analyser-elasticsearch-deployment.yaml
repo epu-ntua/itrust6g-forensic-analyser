@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: C:\DevStuff\kompose.exe -f .\docker-compose-prod.yml convert
+    kompose.version: 1.37.0 (fb0539e64)
+  labels:
+    io.kompose.service: forensic-analyser-elasticsearch
+  name: forensic-analyser-elasticsearch
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: forensic-analyser-elasticsearch-service
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: C:\DevStuff\kompose.exe -f .\docker-compose-prod.yml convert
+        kompose.version: 1.37.0 (fb0539e64)
+      labels:
+        io.kompose.service: forensic-analyser-elasticsearch-service
+    spec:
+      securityContext:
+        runAsUser: 1000
+        fsGroup: 1000
+      imagePullSecrets:
+        - name: forensics-registry-secret
+      initContainers:
+        - name: fix-permissions
+          image: IMAGE_NAME_ELASTIC
+          securityContext:
+            runAsUser: 0
+          command: ["sh", "-c", "chown -R 1000:1000 /usr/share/elasticsearch/data"]
+          volumeMounts:
+            - mountPath: /usr/share/elasticsearch/data
+              name: esdata
+      containers:
+        - env:
+            - name: ES_JAVA_OPTS
+              value: -Xms1g -Xmx1g
+            - name: discovery.type
+              value: single-node
+            - name: xpack.security.enabled
+              value: "false"
+          image: IMAGE_NAME_ELASTIC
+          name: forensic-analyser-elasticsearch
+          ports:
+            - containerPort: 9200
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /usr/share/elasticsearch/data
+              name: esdata
+      restartPolicy: Always
+      volumes:
+        - name: esdata
+          persistentVolumeClaim:
+            claimName: esdata

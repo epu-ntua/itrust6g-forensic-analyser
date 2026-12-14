@@ -1,0 +1,1572 @@
+{
+  "dashboard": {
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "type": "dashboard"
+        }
+      ]
+    },
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "id": null,
+    "links": [],
+    "liveNow": false,
+    "templating": {
+      "list": [
+        {
+          "name": "dpi_attack_type",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "dpi_filter_enabled",
+          "type": "custom",
+          "query": "true,false",
+          "current": {"value": "false", "text": "false"},
+          "options": [
+            {"text": "false", "value": "false", "selected": true},
+            {"text": "true", "value": "true", "selected": false}
+          ],
+          "hide": 2
+        },
+        {
+          "name": "dpi_show_results",
+          "type": "textbox",
+          "current": {"value": "^$", "text": "^$"},
+          "hide": 2,
+          "skipUrlSync": true
+        },
+        {
+          "name": "benign_filter_enabled",
+          "type": "custom",
+          "query": "yes,no",
+          "current": {"value": "no", "text": "no"},
+          "options": [
+            {"text": "no", "value": "no", "selected": true},
+            {"text": "yes", "value": "yes", "selected": false}
+          ],
+          "hide": 2
+        },
+        {
+          "name": "argus_index",
+          "type": "custom",
+          "query": "suricata-capture-rudy-argus,suricata-capture-rudy-argus-filtered",
+          "current": {"value": "suricata-capture-rudy-argus", "text": "suricata-capture-rudy-argus"},
+          "hide": 2
+        },
+        {
+          "name": "argus_cause",
+          "type": "textbox",
+          "current": {"value": ".*", "text": ".*"},
+          "hide": 2
+        },
+        {
+          "name": "fast_log_level",
+          "type": "textbox",
+          "current": {"value": ".*", "text": ".*"},
+          "hide": 2
+        },
+        {
+          "name": "eve_dest_ip",
+          "type": "textbox",
+          "current": {"value": ".*", "text": ".*"},
+          "hide": 2
+        },
+        {
+          "name": "eve_event_type",
+          "type": "textbox",
+          "current": {"value": ".*", "text": ".*"},
+          "hide": 2
+        },
+        {
+          "name": "fast_index",
+          "type": "custom",
+          "query": "suricata-fast,suricata-fast-filtered",
+          "current": {"value": "suricata-fast", "text": "suricata-fast"},
+          "hide": 2
+        },
+        {
+          "name": "eve_index",
+          "type": "custom",
+          "query": "suricata-eve,suricata-eve-filtered",
+          "current": {"value": "suricata-eve", "text": "suricata-eve"},
+          "hide": 2
+        },
+        {
+          "name": "argus_datasource_uid",
+          "type": "textbox",
+          "current": {"value": "ARGUS_FLOWS_UID", "text": "ARGUS_FLOWS_UID"},
+          "hide": 2
+        },
+        {
+          "name": "fast_datasource_uid",
+          "type": "textbox",
+          "current": {"value": "SURICATA_FAST_UID", "text": "SURICATA_FAST_UID"},
+          "hide": 2
+        },
+        {
+          "name": "eve_datasource_uid",
+          "type": "textbox",
+          "current": {"value": "SURICATA_EVE_UID", "text": "SURICATA_EVE_UID"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_attack_type",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_show_results",
+          "type": "textbox",
+          "current": {"value": "^$", "text": "^$"},
+          "hide": 2,
+          "skipUrlSync": true
+        },
+        {
+          "name": "correlation_source_step",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_target_ports",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_target_step",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_top_attackers",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_est_raw_packets_min",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_est_raw_packets_max",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_probability_min",
+          "type": "textbox",
+          "current": {"value": "0", "text": "0"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_probability_max",
+          "type": "textbox",
+          "current": {"value": "1", "text": "1"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_est_raw_packets_min",
+          "type": "textbox",
+          "current": {"value": "0", "text": "0"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_est_raw_packets_max",
+          "type": "textbox",
+          "current": {"value": "999999", "text": "999999"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_transition_count_min",
+          "type": "textbox",
+          "current": {"value": "0", "text": "0"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_transition_count_max",
+          "type": "textbox",
+          "current": {"value": "9999", "text": "9999"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_transition_count_min",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_transition_count_max",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_source_step_filter",
+          "type": "textbox",
+          "current": {"value": ".*", "text": ".*"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_target_ports_filter",
+          "type": "textbox",
+          "current": {"value": ".*", "text": ".*"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_target_step_filter",
+          "type": "textbox",
+          "current": {"value": ".*", "text": ".*"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_probability_min",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_probability_max",
+          "type": "textbox",
+          "current": {"value": "", "text": ""},
+          "hide": 2
+        },
+        {
+          "name": "correlation_index",
+          "type": "custom",
+          "query": "correlation-data,correlation-data-filtered",
+          "current": {"value": "correlation-data", "text": "correlation-data"},
+          "hide": 2
+        },
+        {
+          "name": "correlation_datasource_uid",
+          "type": "custom",
+          "query": "CORRELATION_UID,afaciueqw0npcc",
+          "current": {"value": "CORRELATION_UID", "text": "CORRELATION_UID"},
+          "hide": 2
+        }
+      ]
+    },
+    "panels": [
+      {
+        "type": "table",
+        "title": "DPI Results",
+        "datasource": {"type": "elasticsearch", "uid": "DPI_RESULTS_UID"},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "DPI_RESULTS_UID"},
+            "metrics": [
+              {
+                "id": "1",
+                "settings": {"size": "500"},
+                "type": "raw_data"
+              }
+            ],
+            "query": "",
+            "database": "dpi-data",
+            "timeField": "@timestamp"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "@timestamp",
+                  "config": {
+                    "id": "regex",
+                    "options": {
+                      "value": "${dpi_show_results}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "_id": true,
+                "_index": true,
+                "_type": true,
+                "highlight": true,
+                "sort": true
+              },
+              "indexByName": {
+                "attack_type": 0,
+                "attacker_ip": 1,
+                "type": 2,
+                "id": 3,
+                "@timestamp": 4
+              }
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": [
+            {
+              "matcher": {"id": "byName", "options": "attack_type"},
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "blue",
+                    "mode": "fixed"
+                  }
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-background"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {"x": 0, "y": 4, "w": 24, "h": 12}
+      },
+      {
+        "type": "volkovlabs-form-panel",
+        "title": "DPI Analysis",
+        "description": "Run DPI Analysis on selected attack_type",
+        "datasource": {"type": "elasticsearch", "uid": "DPI_RESULTS_UID"},
+        "gridPos": {"x": 0, "y": 0, "w": 24, "h": 4},
+        "options": {
+          "elements": [
+            {
+              "id": "selected_attack_type",
+              "type": "select",
+              "title": "Attack Type",
+              "options": [
+                {"label": "Brute Force", "value": "bruteforce"},
+                {"label": "Port Scan", "value": "port_scan"},
+                {"label": "RUDY", "value": "rudy"},
+                {"label": "Slowloris", "value": "slowris"},
+                {"label": "Slowread", "value": "slowread"},
+                {"label": "SQL Injection", "value": "sqli"}
+              ],
+              "uid": "dpi_attack_type_dropdown"
+            },
+            {
+              "id": "reset_dpi_filter",
+              "type": "button",
+              "title": "Reset Dropdowns",
+              "variant": "secondary",
+              "backgroundColor": "#6c757d",
+              "foregroundColor": "white",
+              "buttonLabel": "Reset",
+              "customCode": "context.grafana.locationService.partial({'var-dpi_attack_type': '','var-dpi_filter_enabled': 'false','var-dpi_show_results': '^$'});context.panel.elements.forEach((element) => {if (element.id === 'selected_attack_type') {element.value = null;}});context.grafana.notifySuccess(['Reset', 'DPI filter cleared!']);context.grafana.refresh();",
+              "icon": "backward",
+              "show": "bottom",
+              "size": "md"
+            }
+          ],
+          "submit": {
+            "text": "Run DPI",
+            "icon": "rocket",
+            "variant": "primary",
+            "backgroundColor": "#007bff",
+            "foregroundColor": "white"
+          },
+          "sync": true,
+          "initial": {
+            "code": "context.grafana.locationService.partial({ 'var-dpi_attack_type': '', 'var-dpi_filter_enabled': 'false' });"
+          },
+          "update": {
+            "url": "https://localhost/fastapi/func/dpi_analysis",
+            "method": "POST",
+            "payloadMode": "custom",
+            "getPayload": "const payload = {}; context.panel.elements.forEach((element) => { if (element.value === null) { return; } payload[element.id] = element.value; }); return payload;",
+            "code": "if (context.panel.response) { if (context.panel.response.json) { context.panel.response.json().then(data => { const attackType = data.selected_attack_type || ''; console.log('🔍 DEBUG: Setting DPI variables...'); console.log('🔍 Attack type:', attackType); context.grafana.locationService.partial({ 'var-dpi_attack_type': String(attackType), 'var-dpi_filter_enabled': 'true', 'var-dpi_show_results': '.*' }); context.grafana.notifySuccess(['DPI Filter', `Applied! Showing attack type: ${attackType}`]); setTimeout(() => { context.grafana.refresh(); }, 100); }); } }"
+          }
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "DPI_RESULTS_UID"},
+            "metrics": [{"id": "1", "settings": {"size": "500"}, "type": "raw_data"}],
+            "query": "",
+            "database": "dpi-data",
+            "timeField": "@timestamp"
+          }
+        ]
+      },
+      {
+        "type": "volkovlabs-form-panel",
+        "title": "Suricata Benign Filter",
+        "description": "Apply benign filter to Suricata data",
+        "gridPos": {"x": 0, "y": 15, "w": 24, "h": 4},
+        "options": {
+          "elements": [
+            {
+              "id": "apply_benign_filter",
+              "type": "radio",
+              "title": "Apply Benign Filter",
+              "options": [
+                {"label": "No", "value": "no"},
+                {"label": "Yes", "value": "yes"}
+              ],
+              "value": "no",
+              "uid": "benign_filter_radio",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "reset_suricata_filter",
+              "type": "button",
+              "title": "Reset Filter",
+              "variant": "secondary",
+              "backgroundColor": "#6c757d",
+              "foregroundColor": "white",
+              "buttonLabel": "Reset",
+              "customCode": "context.panel.elements.forEach((element) => {if (element.id === 'apply_benign_filter') {element.value = 'no';}});context.grafana.locationService.partial({'var-benign_filter_enabled': 'no','var-argus_index': 'suricata-capture-rudy-argus','var-fast_index': 'suricata-fast','var-eve_index': 'suricata-eve','var-argus_datasource_uid': 'ARGUS_FLOWS_UID','var-fast_datasource_uid': 'SURICATA_FAST_UID','var-eve_datasource_uid': 'SURICATA_EVE_UID'});context.grafana.notifySuccess(['Reset', 'Suricata filter reset!']);setTimeout(() => {context.grafana.refresh();}, 100);",
+              "icon": "backward",
+              "show": "bottom",
+              "size": "md"
+            }
+          ],
+          "submit": {
+            "text": "Apply Filter",
+            "icon": "filter",
+            "variant": "primary",
+            "backgroundColor": "#28a745",
+            "foregroundColor": "white"
+          },
+          "sync": true,
+          "update": {
+            "code": "const filterElement = context.panel.elements.find(e => e.id === 'apply_benign_filter'); const filterValue = filterElement?.value || 'no'; console.log('🔍 DEBUG: Benign filter value:', filterValue); console.log('🔍 DEBUG: Full element:', filterElement); if (filterValue === 'yes') { context.grafana.locationService.partial({ 'var-benign_filter_enabled': 'yes', 'var-argus_index': 'suricata-capture-rudy-argus-filtered', 'var-fast_index': 'suricata-fast-filtered', 'var-eve_index': 'suricata-eve-filtered', 'var-argus_datasource_uid': 'ARGUS_FLOWS_FILTERED_UID', 'var-fast_datasource_uid': 'SURICATA_FAST_FILTERED_UID', 'var-eve_datasource_uid': 'SURICATA_EVE_FILTERED_UID' }); context.grafana.notifySuccess(['Suricata Filter', 'Showing attacks only']); } else { context.grafana.locationService.partial({ 'var-benign_filter_enabled': 'no', 'var-argus_index': 'suricata-capture-rudy-argus', 'var-fast_index': 'suricata-fast', 'var-eve_index': 'suricata-eve', 'var-argus_datasource_uid': 'ARGUS_FLOWS_UID', 'var-fast_datasource_uid': 'SURICATA_FAST_UID', 'var-eve_datasource_uid': 'SURICATA_EVE_UID' }); context.grafana.notifySuccess(['Suricata Filter', 'Showing all data']); } setTimeout(() => { context.grafana.refresh(); }, 100);"
+          }
+        }
+      },
+      {
+        "type": "text",
+        "title": "Debug: Current Indices & Datasources",
+        "gridPos": {"x": 14, "y": 53, "w": 10, "h": 16},
+        "options": {
+          "mode": "markdown",
+          "content": "# Suricata Tables Configuration\n\n## Argus Flows Table\n**Index:** ${argus_index}  \n**Datasource UID:** ${argus_datasource_uid}  \n**Datasource Name:** ds_${argus_index}\n\n---\n\n## Fast Table\n**Index:** ${fast_index}  \n**Datasource UID:** ${fast_datasource_uid}  \n**Datasource Name:** ds_${fast_index}\n\n---\n\n## Eve Table\n**Index:** ${eve_index}  \n**Datasource UID:** ${eve_datasource_uid}  \n**Datasource Name:** ds_${eve_index}\n\n---\n\n**Benign Filter Status:** ${benign_filter_enabled}"
+        }
+      },
+      {
+        "type": "volkovlabs-form-panel",
+        "title": "Argus Filter",
+        "datasource": {"type": "elasticsearch", "uid": "${argus_datasource_uid}"},
+        "gridPos": {"x": 0, "y": 21, "w": 8, "h": 4},
+        "options": {
+          "elements": [
+            {
+              "id": "argus_cause",
+              "type": "select",
+              "title": "Cause",
+              "optionsSource": "Query",
+              "queryOptions": {
+                "label": "Cause",
+                "source": "A",
+                "value": "Cause"
+              },
+              "uid": "argus_cause_dropdown",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "reset_argus_filter",
+              "type": "button",
+              "title": "Reset",
+              "variant": "secondary",
+              "backgroundColor": "#6c757d",
+              "foregroundColor": "white",
+              "buttonLabel": "Reset",
+              "customCode": "context.grafana.locationService.partial({'var-argus_cause': '.*'}); context.panel.elements.forEach((element) => {if (element.id === 'argus_cause') {element.value = null;}}); context.grafana.notifySuccess(['Reset', 'Argus filter cleared!']); context.grafana.refresh();",
+              "icon": "backward",
+              "show": "bottom",
+              "size": "md"
+            }
+          ],
+          "submit": {
+            "text": "Apply",
+            "icon": "filter",
+            "variant": "primary"
+          },
+          "sync": true,
+          "update": {
+            "code": "const causeElement = context.panel.elements.find(e => e.id === 'argus_cause'); const causeValue = causeElement?.value || ''; context.grafana.locationService.partial({'var-argus_cause': String(causeValue)}); context.grafana.notifySuccess(['Argus Filter', 'Applied!']); context.grafana.refresh();"
+          }
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "${argus_datasource_uid}"},
+            "metrics": [{"id": "1", "settings": {"size": "500"}, "type": "raw_data"}],
+            "query": "",
+            "database": "${argus_index}",
+            "timeField": "@timestamp"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "Cause": {
+                  "aggregations": [],
+                  "operation": "groupby"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "Suricata Argus Flows",
+        "datasource": {"type": "elasticsearch", "uid": "${argus_datasource_uid}"},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "${argus_datasource_uid}"},
+            "metrics": [
+              {
+                "id": "1",
+                "settings": {"size": "100"},
+                "type": "raw_data"
+              }
+            ],
+            "query": "",
+            "database": "${argus_index}",
+            "timeField": "@timestamp"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "Cause",
+                  "config": {
+                    "id": "regex",
+                    "options": {
+                      "value": "${argus_cause}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "_id": true,
+                "_index": true,
+                "_type": true,
+                "highlight": true,
+                "sort": true
+              }
+            }
+          }
+        ],
+        "gridPos": {"x": 0, "y": 25, "w": 8, "h": 10}
+      },
+      {
+        "type": "volkovlabs-form-panel",
+        "title": "Fast Filter",
+        "datasource": {"type": "elasticsearch", "uid": "${fast_datasource_uid}"},
+        "gridPos": {"x": 8, "y": 21, "w": 8, "h": 4},
+        "options": {
+          "elements": [
+            {
+              "id": "fast_log_level",
+              "type": "select",
+              "title": "Log Level",
+              "optionsSource": "Query",
+              "queryOptions": {
+                "label": "log_level",
+                "source": "A",
+                "value": "log_level"
+              },
+              "uid": "fast_log_level_dropdown",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "reset_fast_filter",
+              "type": "button",
+              "title": "Reset",
+              "variant": "secondary",
+              "backgroundColor": "#6c757d",
+              "foregroundColor": "white",
+              "buttonLabel": "Reset",
+              "customCode": "context.grafana.locationService.partial({'var-fast_log_level': '.*'}); context.panel.elements.forEach((element) => {if (element.id === 'fast_log_level') {element.value = null;}}); context.grafana.notifySuccess(['Reset', 'Fast filter cleared!']); context.grafana.refresh();",
+              "icon": "backward",
+              "show": "bottom",
+              "size": "md"
+            }
+          ],
+          "submit": {
+            "text": "Apply",
+            "icon": "filter",
+            "variant": "primary"
+          },
+          "sync": true,
+          "update": {
+            "code": "const logLevelElement = context.panel.elements.find(e => e.id === 'fast_log_level'); const logLevelValue = logLevelElement?.value || ''; context.grafana.locationService.partial({'var-fast_log_level': String(logLevelValue)}); context.grafana.notifySuccess(['Fast Filter', 'Applied!']); context.grafana.refresh();"
+          }
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "${fast_datasource_uid}"},
+            "metrics": [{"id": "1", "settings": {"size": "500"}, "type": "raw_data"}],
+            "query": "",
+            "database": "${fast_index}",
+            "timeField": "@timestamp"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "log_level": {
+                  "aggregations": [],
+                  "operation": "groupby"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "Suricata Fast",
+        "datasource": {"type": "elasticsearch", "uid": "${fast_datasource_uid}"},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "${fast_datasource_uid}"},
+            "metrics": [
+              {
+                "id": "1",
+                "settings": {"size": "500"},
+                "type": "raw_data"
+              }
+            ],
+            "query": "",
+            "database": "${fast_index}",
+            "timeField": "@timestamp"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "log_level",
+                  "config": {
+                    "id": "regex",
+                    "options": {
+                      "value": "${fast_log_level}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "_id": true,
+                "_index": true,
+                "_type": true,
+                "highlight": true,
+                "sort": true
+              }
+            }
+          }
+        ],
+        "gridPos": {"x": 8, "y": 25, "w": 8, "h": 10}
+      },
+      {
+        "type": "volkovlabs-form-panel",
+        "title": "Eve Filter",
+        "datasource": {"type": "elasticsearch", "uid": "${eve_datasource_uid}"},
+        "gridPos": {"x": 16, "y": 21, "w": 8, "h": 4},
+        "options": {
+          "elements": [
+            {
+              "id": "eve_dest_ip",
+              "type": "select",
+              "title": "Destination IP",
+              "optionsSource": "Query",
+              "labelField": "A:dest_ip.keyword",
+              "queryOptions": {
+                "label": "dest_ip.keyword",
+                "source": "A",
+                "value": "dest_ip.keyword"
+              },
+              "valueField": "A:dest_ip.keyword",
+              "uid": "eve_dest_ip_dropdown",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "eve_event_type",
+              "type": "select",
+              "title": "Event Type",
+              "optionsSource": "Query",
+              "labelField": "B:event_type.keyword",
+              "queryOptions": {
+                "label": "event_type.keyword",
+                "source": "B",
+                "value": "event_type.keyword"
+              },
+              "valueField": "B:event_type.keyword",
+              "uid": "eve_event_type_dropdown",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "reset_eve_filter",
+              "type": "button",
+              "title": "Reset",
+              "variant": "secondary",
+              "backgroundColor": "#6c757d",
+              "foregroundColor": "white",
+              "buttonLabel": "Reset",
+              "customCode": "context.grafana.locationService.partial({'var-eve_dest_ip': '.*', 'var-eve_event_type': '.*'}); context.panel.elements.forEach((element) => {if (element.id === 'eve_dest_ip' || element.id === 'eve_event_type') {element.value = null;}}); context.grafana.notifySuccess(['Reset', 'Eve filter cleared!']); context.grafana.refresh();",
+              "icon": "backward",
+              "show": "bottom",
+              "size": "md"
+            }
+          ],
+          "submit": {
+            "text": "Apply",
+            "icon": "filter",
+            "variant": "primary"
+          },
+          "sync": true,
+          "update": {
+            "code": "const destIpElement = context.panel.elements.find(e => e.id === 'eve_dest_ip'); const destIpValue = destIpElement?.value || ''; const eventTypeElement = context.panel.elements.find(e => e.id === 'eve_event_type'); const eventTypeValue = eventTypeElement?.value || ''; context.grafana.locationService.partial({'var-eve_dest_ip': String(destIpValue), 'var-eve_event_type': String(eventTypeValue)}); context.grafana.notifySuccess(['Eve Filter', 'Applied!']); context.grafana.refresh();"
+          }
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "${eve_datasource_uid}"},
+            "metrics": [
+              {
+                "id": "1",
+                "type": "count",
+                "field": "select field"
+              }
+            ],
+            "bucketAggs": [
+              {
+                "id": "2",
+                "type": "terms",
+                "field": "dest_ip.keyword",
+                "settings": {
+                  "size": "100",
+                  "order": "asc",
+                  "orderBy": "_term"
+                }
+              }
+            ],
+            "query": "",
+            "database": "${eve_index}",
+            "timeField": "@timestamp"
+          },
+          {
+            "refId": "B",
+            "datasource": {"type": "elasticsearch", "uid": "${eve_datasource_uid}"},
+            "metrics": [
+              {
+                "id": "1",
+                "type": "count",
+                "field": "select field"
+              }
+            ],
+            "bucketAggs": [
+              {
+                "id": "2",
+                "type": "terms",
+                "field": "event_type.keyword",
+                "settings": {
+                  "size": "100",
+                  "order": "asc",
+                  "orderBy": "_term"
+                }
+              }
+            ],
+            "query": "",
+            "database": "${eve_index}",
+            "timeField": "@timestamp"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "Suricata Eve",
+        "datasource": {"type": "elasticsearch", "uid": "${eve_datasource_uid}"},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "${eve_datasource_uid}"},
+            "metrics": [
+              {
+                "id": "1",
+                "settings": {"size": "150"},
+                "type": "raw_data"
+              }
+            ],
+            "query": "",
+            "database": "${eve_index}",
+            "timeField": "@timestamp"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "dest_ip",
+                  "config": {
+                    "id": "regex",
+                    "options": {
+                      "value": "${eve_dest_ip}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "event_type",
+                  "config": {
+                    "id": "regex",
+                    "options": {
+                      "value": "${eve_event_type}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "include": {
+                "pattern": "^(?!stats\\.).*$"
+              }
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "_id": true,
+                "_index": true,
+                "_type": true,
+                "highlight": true,
+                "sort": true,
+                "flow.age": true,
+                "flow.alerted": true,
+                "flow.bytes_toclient": true,
+                "flow.bytes_toserver": true,
+                "flow.dest_ip": true,
+                "flow.dest_port": true,
+                "flow.end": true,
+                "flow.exception_policy.policy": true,
+                "flow.exception_policy.target": true,
+                "flow.pkts_toclient": true,
+                "flow.pkts_toserver": true,
+                "flow.reason": true,
+                "flow.src_ip": true,
+                "flow.src_port": true,
+                "flow.start": true,
+                "flow.state": true,
+                "flow.tx_cnt": true,
+                "tcp.ack": true,
+                "tcp.psh": true,
+                "tcp.rst": true,
+                "tcp.state": true,
+                "tcp.syn": true,
+                "tcp.tc_max_regions": true,
+                "tcp.tcp_flags": true,
+                "tcp.tcp_flags_tc": true,
+                "tcp.tcp_flags_ts": true,
+                "tcp.ts_max_regions": true,
+                "dns.aa": true,
+                "dns.answers": true,
+                "dns.authorities": true,
+                "dns.flags": true,
+                "dns.grouped": true,
+                "dns.id": true,
+                "dns.opcode": true,
+                "dns.qr": true,
+                "dns.queries": true,
+                "dns.ra": true,
+                "dns.rcode": true,
+                "dns.rd": true,
+                "dns.tx_id": true,
+                "dns.type": true,
+                "dns.version": true,
+                "http": true,
+                "tls": true,
+                "ssh": true,
+                "metadata": true
+              }
+            }
+          }
+        ],
+        "gridPos": {"x": 16, "y": 25, "w": 8, "h": 10}
+      },
+      {
+        "type": "volkovlabs-form-panel",
+        "title": "Correlator Analysis",
+        "description": "Run Correlator Analysis on selected attack_type",
+        "datasource": {"type": "elasticsearch", "uid": "CORRELATION_UID"},
+        "gridPos": {"x": 0, "y": 36, "w": 8, "h": 5},
+        "options": {
+          "elements": [
+            {
+              "id": "selected_attack_type",
+              "type": "select",
+              "title": "Attack Type",
+              "options": [
+                {"label": "Brute Force", "value": "bruteforce"},
+                {"label": "Port Scan", "value": "port_scan"},
+                {"label": "RUDY", "value": "rudy"},
+                {"label": "Slowloris", "value": "slowris"},
+                {"label": "Slowread", "value": "slowread"},
+                {"label": "SQL Injection", "value": "sqli"}
+              ],
+              "uid": "correlation_attack_type_dropdown"
+            },
+            {
+              "id": "suricata_eve_index_display",
+              "type": "disabled",
+              "title": "Suricata Eve Index",
+              "value": "${eve_index}",
+              "uid": "eve_index_display"
+            },
+            {
+              "id": "reset_correlation_filter",
+              "type": "button",
+              "title": "Reset Dropdowns",
+              "variant": "secondary",
+              "backgroundColor": "#6c757d",
+              "foregroundColor": "white",
+              "buttonLabel": "Reset",
+              "customCode": "context.grafana.locationService.partial({'var-correlation_attack_type': '','var-correlation_show_results': '^$'});context.panel.elements.forEach((element) => {if (element.id === 'selected_attack_type') {element.value = null;}});context.grafana.notifySuccess(['Reset', 'Correlator filter cleared!']);context.grafana.refresh();",
+              "icon": "backward",
+              "show": "bottom",
+              "size": "md"
+            }
+          ],
+          "submit": {
+            "text": "Run Correlation Analysis",
+            "icon": "rocket",
+            "variant": "primary",
+            "backgroundColor": "#17a2b8",
+            "foregroundColor": "white"
+          },
+          "sync": true,
+          "initial": {
+            "code": "context.grafana.locationService.partial({ 'var-correlation_attack_type': '' }); const eveIndexElement = context.panel.elements.find(e => e.id === 'suricata_eve_index_display'); if (eveIndexElement) { const vars = context.grafana.locationService.getSearchObject(); eveIndexElement.value = vars['var-eve_index'] || 'suricata-eve'; }"
+          },
+          "update": {
+            "url": "https://localhost/fastapi/func/correlator_stix",
+            "method": "POST",
+            "payloadMode": "custom",
+            "getPayload": "const payload = {}; context.panel.elements.forEach((element) => { if (element.value === null) { return; } payload[element.id] = element.value; }); return payload;",
+            "code": "if (context.panel.response) { if (context.panel.response.json) { context.panel.response.json().then(data => { const attackType = data.selected_attack_type || ''; console.log('🔍 DEBUG: Correlation attack type:', attackType); const eveIndexElement = context.panel.elements.find(e => e.id === 'suricata_eve_index_display'); if (eveIndexElement) { const vars = context.grafana.locationService.getSearchObject(); eveIndexElement.value = vars['var-eve_index'] || 'suricata-eve'; } context.grafana.locationService.partial({ 'var-correlation_attack_type': String(attackType), 'var-correlation_show_results': '.*' }); context.grafana.notifySuccess(['Correlator Filter', `Applied! Showing attack type: ${attackType}`]); setTimeout(() => { context.grafana.refresh(); }, 100); }); } }"
+          }
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "CORRELATION_UID"},
+            "metrics": [{"id": "1", "settings": {"size": "500"}, "type": "raw_data"}],
+            "query": "",
+            "database": "correlation-data",
+            "timeField": "@timestamp"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "title": "Correlation Analysis Summary",
+        "datasource": {"type": "elasticsearch", "uid": "CORRELATION_UID"},
+        "gridPos": {"x": 16, "y": 36, "w": 8, "h": 5},
+        "options": {
+          "mode": "markdown",
+          "content": "Loading analysis summary..."
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "CORRELATION_UID"},
+            "query": "",
+            "database": "correlation-data"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "reduce",
+            "options": {
+              "reducers": ["count"]
+            }
+          }
+        ]
+      },
+      {
+        "type": "volkovlabs-form-panel",
+        "title": "Correlator Data Filters",
+        "datasource": {"type": "elasticsearch", "uid": "CORRELATION_UID"},
+        "gridPos": {"x": 8, "y": 36, "w": 8, "h": 5},
+        "options": {
+          "elements": [
+            {
+              "id": "correlation_source_step_filter",
+              "type": "select",
+              "title": "Source Step",
+              "optionsSource": "Query",
+              "labelField": "A:Source_Step.keyword",
+              "queryOptions": {
+                "label": "Source_Step.keyword",
+                "source": "A",
+                "value": "Source_Step.keyword"
+              },
+              "valueField": "A:Source_Step.keyword",
+              "uid": "correlation_source_step_dropdown",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "correlation_target_ports_filter",
+              "type": "select",
+              "title": "Target Ports",
+              "optionsSource": "Query",
+              "labelField": "B:Target_Ports.keyword",
+              "queryOptions": {
+                "label": "Target_Ports.keyword",
+                "source": "B",
+                "value": "Target_Ports.keyword"
+              },
+              "valueField": "B:Target_Ports.keyword",
+              "uid": "correlation_target_ports_dropdown",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "correlation_target_step_filter",
+              "type": "select",
+              "title": "Target Step",
+              "optionsSource": "Query",
+              "labelField": "C:Target_Step.keyword",
+              "queryOptions": {
+                "label": "Target_Step.keyword",
+                "source": "C",
+                "value": "Target_Step.keyword"
+              },
+              "valueField": "C:Target_Step.keyword",
+              "uid": "correlation_target_step_dropdown",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "correlation_probability_min",
+              "type": "number",
+              "title": "Probability Min",
+              "value": 0,
+              "uid": "correlation_probability_min_input",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "correlation_probability_max",
+              "type": "number",
+              "title": "Probability Max",
+              "value": 1,
+              "uid": "correlation_probability_max_input",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "correlation_est_raw_packets_min",
+              "type": "number",
+              "title": "Est Raw Packets Min",
+              "value": 0,
+              "uid": "correlation_est_raw_packets_min_input",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "correlation_est_raw_packets_max",
+              "type": "number",
+              "title": "Est Raw Packets Max",
+              "value": 999999,
+              "uid": "correlation_est_raw_packets_max_input",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "correlation_transition_count_min",
+              "type": "number",
+              "title": "Transition Count Min",
+              "value": 0,
+              "uid": "correlation_transition_count_min_input",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "correlation_transition_count_max",
+              "type": "number",
+              "title": "Transition Count Max",
+              "value": 9999,
+              "uid": "correlation_transition_count_max_input",
+              "background": "#808080",
+              "labelBackground": "#808080"
+            },
+            {
+              "id": "reset_correlation_data_filter",
+              "type": "button",
+              "title": "Reset",
+              "variant": "secondary",
+              "backgroundColor": "#6c757d",
+              "foregroundColor": "white",
+              "buttonLabel": "Reset",
+              "customCode": "context.grafana.locationService.partial({'var-correlation_source_step_filter': '.*', 'var-correlation_target_ports_filter': '.*', 'var-correlation_target_step_filter': '.*', 'var-correlation_probability_min': '0', 'var-correlation_probability_max': '1', 'var-correlation_est_raw_packets_min': '0', 'var-correlation_est_raw_packets_max': '999999', 'var-correlation_transition_count_min': '0', 'var-correlation_transition_count_max': '9999'}); context.panel.elements.forEach((element) => {if (element.id === 'correlation_source_step_filter' || element.id === 'correlation_target_ports_filter' || element.id === 'correlation_target_step_filter' || element.id === 'correlation_probability_min' || element.id === 'correlation_probability_max' || element.id === 'correlation_est_raw_packets_min' || element.id === 'correlation_est_raw_packets_max' || element.id === 'correlation_transition_count_min' || element.id === 'correlation_transition_count_max') {element.value = null;}}); context.grafana.notifySuccess(['Reset', 'Correlator filters cleared!']); context.grafana.refresh();",
+              "icon": "backward",
+              "show": "bottom",
+              "size": "md"
+            }
+          ],
+          "submit": {
+            "text": "Apply",
+            "icon": "filter",
+            "variant": "primary"
+          },
+          "sync": true,
+          "update": {
+            "code": "const sourceStepElement = context.panel.elements.find(e => e.id === 'correlation_source_step_filter'); const sourceStepValue = sourceStepElement?.value || ''; const targetPortsElement = context.panel.elements.find(e => e.id === 'correlation_target_ports_filter'); const targetPortsValue = targetPortsElement?.value || ''; const targetStepElement = context.panel.elements.find(e => e.id === 'correlation_target_step_filter'); const targetStepValue = targetStepElement?.value || ''; const probMinElement = context.panel.elements.find(e => e.id === 'correlation_probability_min'); const probMinValue = probMinElement?.value || ''; const probMaxElement = context.panel.elements.find(e => e.id === 'correlation_probability_max'); const probMaxValue = probMaxElement?.value || ''; const estMinElement = context.panel.elements.find(e => e.id === 'correlation_est_raw_packets_min'); const estMinValue = estMinElement?.value || ''; const estMaxElement = context.panel.elements.find(e => e.id === 'correlation_est_raw_packets_max'); const estMaxValue = estMaxElement?.value || ''; const transMinElement = context.panel.elements.find(e => e.id === 'correlation_transition_count_min'); const transMinValue = transMinElement?.value || ''; const transMaxElement = context.panel.elements.find(e => e.id === 'correlation_transition_count_max'); const transMaxValue = transMaxElement?.value || ''; context.grafana.locationService.partial({'var-correlation_source_step_filter': String(sourceStepValue), 'var-correlation_target_ports_filter': String(targetPortsValue), 'var-correlation_target_step_filter': String(targetStepValue), 'var-correlation_probability_min': String(probMinValue), 'var-correlation_probability_max': String(probMaxValue), 'var-correlation_est_raw_packets_min': String(estMinValue), 'var-correlation_est_raw_packets_max': String(estMaxValue), 'var-correlation_transition_count_min': String(transMinValue), 'var-correlation_transition_count_max': String(transMaxValue)}); context.grafana.notifySuccess(['Correlator Filter', 'Applied!']); context.grafana.refresh();"
+          }
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "CORRELATION_UID"},
+            "metrics": [
+              {
+                "id": "1",
+                "type": "count",
+                "field": "select field"
+              }
+            ],
+            "bucketAggs": [
+              {
+                "id": "2",
+                "type": "terms",
+                "field": "Source_Step.keyword",
+                "settings": {
+                  "size": "100",
+                  "order": "asc",
+                  "orderBy": "_term"
+                }
+              }
+            ],
+            "query": "",
+            "database": "${correlation_index}",
+            "timeField": "@timestamp"
+          },
+          {
+            "refId": "B",
+            "datasource": {"type": "elasticsearch", "uid": "CORRELATION_UID"},
+            "metrics": [
+              {
+                "id": "1",
+                "type": "count",
+                "field": "select field"
+              }
+            ],
+            "bucketAggs": [
+              {
+                "id": "2",
+                "type": "terms",
+                "field": "Target_Ports.keyword",
+                "settings": {
+                  "size": "100",
+                  "order": "asc",
+                  "orderBy": "_term"
+                }
+              }
+            ],
+            "query": "",
+            "database": "${correlation_index}",
+            "timeField": "@timestamp"
+          },
+          {
+            "refId": "C",
+            "datasource": {"type": "elasticsearch", "uid": "CORRELATION_UID"},
+            "metrics": [
+              {
+                "id": "1",
+                "type": "count",
+                "field": "select field"
+              }
+            ],
+            "bucketAggs": [
+              {
+                "id": "2",
+                "type": "terms",
+                "field": "Target_Step.keyword",
+                "settings": {
+                  "size": "100",
+                  "order": "asc",
+                  "orderBy": "_term"
+                }
+              }
+            ],
+            "query": "",
+            "database": "${correlation_index}",
+            "timeField": "@timestamp"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "Correlator Results",
+        "datasource": {"type": "elasticsearch", "uid": "${correlation_datasource_uid}"},
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {"type": "elasticsearch", "uid": "${correlation_datasource_uid}"},
+            "metrics": [
+              {
+                "id": "1",
+                "settings": {"size": "500"},
+                "type": "raw_data"
+              }
+            ],
+            "query": "",
+            "database": "${correlation_index}",
+            "timeField": "@timestamp"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "@timestamp",
+                  "config": {
+                    "id": "regex",
+                    "options": {
+                      "value": "${correlation_show_results}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "Source_Step",
+                  "config": {
+                    "id": "regex",
+                    "options": {
+                      "value": "${correlation_source_step_filter}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "Target_Ports",
+                  "config": {
+                    "id": "regex",
+                    "options": {
+                      "value": "${correlation_target_ports_filter}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "Target_Step",
+                  "config": {
+                    "id": "regex",
+                    "options": {
+                      "value": "${correlation_target_step_filter}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "Probability",
+                  "config": {
+                    "id": "greaterOrEqual",
+                    "options": {
+                      "value": "${correlation_probability_min}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "Probability",
+                  "config": {
+                    "id": "lowerOrEqual",
+                    "options": {
+                      "value": "${correlation_probability_max}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "Est_Raw_Packets",
+                  "config": {
+                    "id": "greaterOrEqual",
+                    "options": {
+                      "value": "${correlation_est_raw_packets_min}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "Est_Raw_Packets",
+                  "config": {
+                    "id": "lowerOrEqual",
+                    "options": {
+                      "value": "${correlation_est_raw_packets_max}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "Transition_Count",
+                  "config": {
+                    "id": "greaterOrEqual",
+                    "options": {
+                      "value": "${correlation_transition_count_min}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "filterByValue",
+            "options": {
+              "filters": [
+                {
+                  "fieldName": "Transition_Count",
+                  "config": {
+                    "id": "lowerOrEqual",
+                    "options": {
+                      "value": "${correlation_transition_count_max}"
+                    }
+                  }
+                }
+              ],
+              "type": "include",
+              "match": "any"
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "_id": true,
+                "_index": true,
+                "_type": true,
+                "highlight": true,
+                "sort": true
+              }
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": [
+            {
+              "matcher": {"id": "byName", "options": "Probability"},
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "blue",
+                    "mode": "fixed"
+                  }
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-background"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {"x": 0, "y": 41, "w": 24, "h": 12}
+      },
+      {
+        "type": "text",
+        "title": "STIX Output",
+        "gridPos": {
+          "x": 0,
+          "y": 53,
+          "h": 16,
+          "w": 14
+        },
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        },
+        "pluginVersion": "12.2.0",
+        "options": {
+          "mode": "html",
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "<!-- <script src=\"stixviewer.bundle.js\" type=\"text/javascript\"></script> -->\n\n<script src=\"https://cdn.jsdelivr.net/npm/stixviewer@latest/dist/stixviewer.bundle.js\"></script>\n\n\n<script>\n  // The library usually auto-detects div attributes on load, \n  // but in Grafana panels, you might need to trigger it manually\n  // if the panel renders after the initial window load.\n  if (window.stixview) {\n      const element = document.getElementById('my-stix-graph');\n      window.stixview.init(element);\n  }\n</script>\n<div style=\"background-color: #ffffff; width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 0;\">\n    <div style=\"position: relative; z-index: 1; padding: 10px; color: black;\">\n        <div \n    id=\"my-stix-graph\"\n    data-stix-url=\"https://localhost/fastapi/fastapi/static/report_correlation_1.json\" \n    data-show-sidebar=\"true\" \n    data-graph-width=\"100%\" \n    data-graph-height=\"500px\"\n    data-enable-mouse-zoom=\"true\"\n    style=\"border: 1px solid #444;\">\n</div>\n    </div>\n</div>"
+        }
+      }
+    ],
+    "refresh": false,
+    "schemaVersion": 37,
+    "tags": [
+      "security",
+      "dpi"
+    ],
+    "time": {
+      "from": "now-5y",
+      "to": "now"
+    },
+    "timepicker": {
+      "refresh_intervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ]
+    },
+    "timezone": "browser",
+    "title": "Security Analysis Dashboard",
+    "uid": "security-analysis-dashboard",
+    "version": 0
+  },
+  "overwrite": true
+}

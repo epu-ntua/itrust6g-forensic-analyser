@@ -1,0 +1,31 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: forensic-analyser-ingress
+  namespace: it6g
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: forensic-analyser.k8s.itrust6g.pdmfc.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: forensic-analyser-apps-service
+                port:
+                  number: 8000
+    - host: fa-grafana.k8s.itrust6g.pdmfc.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: forensic-analyser-grafana-service
+                port:
+                  number: 3030

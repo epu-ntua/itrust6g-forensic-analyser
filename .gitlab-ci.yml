@@ -1,0 +1,189 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  REGISTRY_URL: registry.pdmfc.com
+  PUB_REGISTRY_URL: dregistry.pdmfc.com
+  # IMAGE_NAME_APP: $REGISTRY_URL/it6/ntua/forensic-analyser-apps:app-${CI_COMMIT_SHA}
+  # IMAGE_NAME_ELASTIC: $REGISTRY_URL/it6/ntua/forensic-analyser-apps:elastic-${CI_COMMIT_SHA}
+  # IMAGE_NAME_GRAFANA: $REGISTRY_URL/it6/ntua/forensic-analyser-apps:grafana-${CI_COMMIT_SHA}
+  NAMESPACE: it6g
+  # -------GD------
+  IMAGE_NAME_APP: $REGISTRY_URL/it6/ntua/forensic-analyser-apps/app:${CI_COMMIT_SHA}
+  IMAGE_NAME_ELASTIC: $REGISTRY_URL/it6/ntua/forensic-analyser-apps/elastic:${CI_COMMIT_SHA}
+  IMAGE_NAME_GRAFANA: $REGISTRY_URL/it6/ntua/forensic-analyser-apps/grafana:${CI_COMMIT_SHA}
+  IMAGE_NAME_SIGMAGEN: $REGISTRY_URL/it6/ntua/forensic-analyser-apps/sigmagen:${CI_COMMIT_SHA}
+
+build:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  tags:
+    - itrust6g-docker
+  before_script:
+    # Log in to the GitLab Container Registry using predefined CI/CD variables
+    # - echo -n "$CI_JOB_TOKEN" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - echo "$CI_JOB_TOKEN" | docker login $CI_REGISTRY -u gitlab-ci-token --password-stdin
+  script:
+    - set -e
+    # - echo "Building unified bootstrap image"
+    # - docker build -t $IMAGE_NAME_APP ./backend_fastapi
+    # - docker build -t $IMAGE_NAME_ELASTIC ./elasticsearch
+    # - docker build -t $IMAGE_NAME_GRAFANA ./grafana
+    # - docker push $IMAGE_NAME_APP
+# -------------GD--
+    - echo "Building backend image"
+    - docker build -f backend_fastapi/Dockerfile -t $IMAGE_NAME_APP ./backend_fastapi
+    - docker push $IMAGE_NAME_APP
+    - docker build -f elasticsearch/Dockerfile -t $IMAGE_NAME_ELASTIC ./elasticsearch
+    - docker push $IMAGE_NAME_ELASTIC
+    - docker build -f grafana/Dockerfile -t $IMAGE_NAME_GRAFANA ./grafana
+    - docker push $IMAGE_NAME_GRAFANA
+    - docker build -f sigmagen/Dockerfile -t $IMAGE_NAME_SIGMAGEN ./sigmagen
+    - docker push $IMAGE_NAME_SIGMAGEN
+#  rules:
+#    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"'
+
+deploy:
+  stage: deploy
+  image: $PUB_REGISTRY_URL/pdm/kubectl-with-bash:1.33.1
+  tags:
+    - k8s-it6g-gitlab-runner
+  before_script:
+    - mkdir -p /tmp
+    - echo "$KUBECONFIG_DATA" | base64 -d > /tmp/kubeconfig
+    - chmod 600 /tmp/kubeconfig
+    - export KUBECONFIG=/tmp/kubeconfig
+  script:
+#    - kubectl get pods -n it6g -l app.kubernetes.io/name=forensic-analyser-grafana
+#    - kubectl get pods -n it6g -l app.kubernetes.io/name=forensic-analyser-elasticsearch
+#    - kubectl get pods -n it6g -l app.kubernetes.io/name=forensic-analyser-apps
+#    - kubectl describe pods -n $NAMESPACE -l app.kubernetes.io/name=forensic-analyser-grafana
+    
+    # ---------GD------------
+    - set -e # Exit on error
+
+    - kubectl get pods -n $NAMESPACE | grep forensic || true
+  
+#
+    # - echo "--- Current Status of Custom Scripts ---"
+    # - kubectl get pods -n $NAMESPACE
+    # - kubectl describe deployment/forensic-analyser-apps -n $NAMESPACE
+    # - kubectl describe deployment/forensic-analyser-elasticsearch -n $NAMESPACE
+    # - kubectl describe deployment/forensic-analyser-grafana -n $NAMESPACE
+#    - kubectl get events -n $NAMESPACE --sort-by='.metadata.creationTimestamp'
+#    - echo "Deploying resources to namespace $NAMESPACE..."
+
+    # Apply Persistent Volume Claims ----GD-----
+    - kubectl delete pod -n $NAMESPACE -l io.kompose.service=forensic-analyser-elasticsearch --force --grace-period=0 || true
+    - kubectl apply -f kubernetes-config-second/esdata-persistentvolumeclaim.yaml -n $NAMESPACE
+    - kubectl apply -f kubernetes-config-second/grafana-storage-persistentvolumeclaim.yaml -n $NAMESPACE
+    - kubectl apply -f kubernetes-config-second/fastapi-storage-persistentvolumeclaim.yaml -n $NAMESPACE
+    - kubectl apply -f kubernetes-config-second/data-processing-persistentvolumeclaim.yaml -n $NAMESPACE
+    - kubectl apply -f kubernetes-config-second/unprocessed-data-persistentvolumeclaim.yaml -n $NAMESPACE
+
+    # Apply Services
+    - kubectl apply -f kubernetes-config-second/forensic-analyser-elasticsearch-service.yaml -n $NAMESPACE
+    - kubectl apply -f kubernetes-config-second/forensic-analyser-apps-service.yaml -n $NAMESPACE
+    - kubectl apply -f kubernetes-config-second/forensic-analyser-grafana-service.yaml -n $NAMESPACE
+    - kubectl apply -f kubernetes-config-second/forensic-analyser-sigmagen-service.yaml -n $NAMESPACE
+
+# Apply Ingress ----GD-----
+    - kubectl apply -f kubernetes-config-second/forensic-analyser-ingress.yaml -n $NAMESPACE
+# Create/update SIEM secret from GitLab CI/CD variables
+    - kubectl create secret generic forensic-siem-secret -n $NAMESPACE                                                                                                                                                           
+          --from-literal=SIEM_API_URL="$SIEM_API_URL"                                                                                                                                                                              
+          --from-literal=SIEM_USERNAME="$SIEM_USERNAME"                                                                                                                                                                            
+          --from-literal=SIEM_PASSWORD="$SIEM_PASSWORD"                                                                                                                                                                            
+          --from-literal=SIEM_API_KEY="$SIEM_API_KEY"                                                                                                                                                                              
+          --dry-run=client -o yaml | kubectl apply -f -
+# SigmaGen's key for the AI router (OLLAMA_API_KEY), from CI/CD variables
+    - kubectl create secret generic sigmagen-llm-secret -n $NAMESPACE
+          --from-literal=OLLAMA_API_KEY="$OLLAMA_API_KEY"
+          --dry-run=client -o yaml | kubectl apply -f -
+# RabbitMQ broker connection and queues, from CI/CD variables: RABBITMQ_FA_QUEUE is the
+# case queue the consumer reads (doa_fa), RABBITMQ_FA_RULES_QUEUE the queue rules are sent to
+    - kubectl create secret generic forensic-rabbitmq-secret -n $NAMESPACE
+          --from-literal=RABBITMQ_HOST="$RABBITMQ_HOST"
+          --from-literal=RABBITMQ_PORT="$RABBITMQ_PORT"
+          --from-literal=RABBITMQ_USERNAME="$RABBITMQ_USERNAME"
+          --from-literal=RABBITMQ_PASSWORD="$RABBITMQ_PASSWORD"
+          --from-literal=RABBITMQ_VHOST="$RABBITMQ_VHOST"
+          --from-literal=RABBITMQ_SSL="$RABBITMQ_SSL"
+          --from-literal=RABBITMQ_CASE_QUEUE="$RABBITMQ_FA_QUEUE"
+          --from-literal=RABBITMQ_RULES_QUEUE="$RABBITMQ_FA_RULES_QUEUE"
+          --dry-run=client -o yaml | kubectl apply -f -
+# OpenCTI (SCO output sent after each case): URL and API token, from CI/CD variables
+    - kubectl create secret generic forensic-opencti-secret -n $NAMESPACE
+          --from-literal=OPENCTI_URL="$OPENCTI_URL"
+          --from-literal=OPENCTI_TOKEN="$OPENCTI_TOKEN"
+          --dry-run=client -o yaml | kubectl apply -f -
+# Sigma Rules API (rules sent to fa-rules are also created there): URL, token and
+# repository name, from CI/CD variables. Running pods only read a changed secret
+# after a restart (a new commit = new image tag = new pod)
+    - kubectl create secret generic forensic-sigma-api-secret -n $NAMESPACE
+          --from-literal=SIGMA_API_URL="$SIGMA_API_URL"
+          --from-literal=SIGMA_API_TOKEN="$SIGMA_API_TOKEN"
+          --from-literal=SIGMA_API_REPO_NAME="$SIGMA_API_REPO_NAME"
+          --dry-run=client -o yaml | kubectl apply -f -
+# Grafana service account token (the backend creates case dashboards with it), from
+# the GRAFANA_TOKEN CI/CD variable
+    - kubectl create secret generic forensic-grafana-secret -n $NAMESPACE
+          --from-literal=GRAFANA_TOKEN="$GRAFANA_TOKEN"
+          --dry-run=client -o yaml | kubectl apply -f -
+# Test data download: registry deploy token (read_package_registry), from CI/CD
+# variables (Settings > CI/CD > Variables)
+    - kubectl create secret generic test-data-registry -n $NAMESPACE
+          --from-literal=TEST_DATA_DEPLOY_USER="$TEST_DATA_DEPLOY_USER"
+          --from-literal=TEST_DATA_DEPLOY_TOKEN="$TEST_DATA_DEPLOY_TOKEN"
+          --dry-run=client -o yaml | kubectl apply -f -
+# Apply Deployments ----GD-----
+
+    - echo "Deploying elasticsearch with safe bootstrap"
+    - sed "s|IMAGE_NAME_ELASTIC|$IMAGE_NAME_ELASTIC|g" kubernetes-config-second/forensic-analyser-elasticsearch-deployment.yaml | kubectl apply -n $NAMESPACE -f -
+    - echo "Deploying grafana with safe bootstrap"
+    - sed "s|IMAGE_NAME_GRAFANA|$IMAGE_NAME_GRAFANA|g" kubernetes-config-second/forensic-analyser-grafana-deployment.yaml | kubectl apply -n $NAMESPACE -f -
+    - echo "Deploying backend with safe bootstrap"
+    - sed "s|IMAGE_NAME_APP|$IMAGE_NAME_APP|g" kubernetes-config-second/forensic-analyser-apps-deployment.yaml | kubectl apply -n $NAMESPACE -f -
+    - echo "Deploying sigmagen"
+    - sed "s|IMAGE_NAME_SIGMAGEN|$IMAGE_NAME_SIGMAGEN|g" kubernetes-config-second/forensic-analyser-sigmagen-deployment.yaml | kubectl apply -n $NAMESPACE -f -
+
+
+    # # Apply Deployments (Updating the image placeholder if necessary)
+    # - sed "s|IMAGE_NAME_APP|$IMAGE_NAME:$CI_COMMIT_SHA|g" kubernetes-config-second/forensic-analyser-apps-deployment.yaml | kubectl apply -n $NAMESPACE -f -
+    # - sed "s|$IMAGE_NAME_ELASTIC|$IMAGE_NAME_ELASTIC:$CI_COMMIT_SHA|g" kubernetes-config-second/forensic-analyser-elasticsearch-deployment.yaml | kubectl apply -n $NAMESPACE -f -
+    # - sed "s|$IMAGE_NAME_GRAFANA|$IMAGE_NAME_GRAFANA:$CI_COMMIT_SHA|g" kubernetes-config-second/forensic-analyser-grafana-deployment.yaml | kubectl apply -n $NAMESPACE -f -
+#    - sed "s|$IMAGE_NAME_ELASTIC|g" kubernetes-config-second/forensic-analyser-elasticsearch-deployment.yaml | kubectl apply -n $NAMESPACE -f -
+#    - sed "s|$IMAGE_NAME_GRAFANA|g" kubernetes-config-second/forensic-analyser-grafana-deployment.yaml | kubectl apply -n $NAMESPACE -f -
+#    - kubectl apply -f kubernetes_config/elasticsearch-deployment.yaml -n $NAMESPACE
+#    - kubectl apply -f kubernetes_config/grafana-deployment.yaml -n $NAMESPACE
+
+    # Wait for the deployments to finish rolling out
+    - kubectl rollout status deployment/forensic-analyser-elasticsearch -n $NAMESPACE --timeout=120s
+    - kubectl rollout status deployment/forensic-analyser-grafana -n $NAMESPACE --timeout=300s
+    - kubectl rollout status deployment/forensic-analyser-apps -n $NAMESPACE --timeout=120s
+    # SigmaGen's LLM runs on the shared Ollama (no model download in the pod), so
+    # the rollout is just the image pull. The deployment's progressDeadlineSeconds
+    # (900) must be >= this timeout. On failure, print what the pod is stuck on,
+    # since there is no direct cluster access.
+    - >-
+      kubectl rollout status deployment/forensic-analyser-sigmagen -n $NAMESPACE --timeout=900s
+      || { echo "--- sigmagen rollout failed ---";
+           kubectl get pods -n $NAMESPACE -o wide | grep forensic;
+           kubectl describe pod -n $NAMESPACE -l io.kompose.service=forensic-analyser-sigmagen-service | tail -60;
+           kubectl logs -n $NAMESPACE -l io.kompose.service=forensic-analyser-sigmagen-service --tail=50;
+           exit 1; }
+
+
+    # Print the current status of deployments, pods, and services to GitLab logs
+    - echo "--- Current Status of Namespace $NAMESPACE ---"
+    - kubectl get deployments -n $NAMESPACE -o wide | grep -E "forensic" || true
+    - kubectl get pods -n $NAMESPACE -o wide | grep -E "forensic" || true
+    - kubectl get svc -n $NAMESPACE | grep -E "forensic" || true
+
+    - echo "Deployment completed successfully!"
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"'

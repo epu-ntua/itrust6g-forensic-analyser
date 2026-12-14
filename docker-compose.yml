@@ -1,0 +1,134 @@
+version: "3.9"
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "9200:9200"
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+      - ./elasticsearch/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml # Yes use in prod
+    networks:
+      - elk
+
+  fastapi:
+    build: backend_fastapi
+    container_name: forensic-analyser-apps
+    image: forensic-analyser-apps
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend_fastapi/.env
+    environment:
+      # SigmaGen container (served on 8001 here; the code default is the k8s service)
+      - SIGMAGEN_URL=http://forensic-analyser-sigmagen:8001
+      # The backend as Grafana reaches it (case dashboards read /grafana/view/* through Infinity)
+      - FA_API_URL=http://fastapi:8000
+    depends_on:
+      - elasticsearch
+    # volumes:
+    #   - 'C:\Users\USER\PycharmProjects\forensics-backend\fastapi\data:/app/THISISHERE/data'
+    volumes:
+      - ./DataUnprocessed:/app/DataUnprocessed #No use in prod
+      - ./DataOutputTesting:/app/DataOutputTesting # Yes use in prod
+      - ./DataProcessing:/app/DataProcessing # Yes use in prod
+      - ./DataStatic:/app/DataStatic # Yes use in prod
+      - ./grafana:/app/grafana # Yes use in prod
+    # GPU for the benign filter / CySecBERT (needs NVIDIA driver + Container Toolkit on the host)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - elk
+
+  # Dev only: one-off job that downloads the SigmaGen LLM weights into
+  # ./sigmagen/models, then exits (k8s does this with an init container).
+  # No-op when the pinned revision is already there. See MODEL_DOWNLOAD.md.
+  sigmagen-fetch-model-dev:
+    build:
+      context: sigmagen
+      args:
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cu130
+    image: forensic-analyser-sigmagen
+    command: ["python", "scripts/get_model.py"]
+    environment:
+      - MODEL_SOURCE=huggingface
+      - MODEL_NAME=Qwen3-1.7B-SigmaRL
+      - MODEL_TARGET_DIR=/models
+      - HF_MODEL_REPO=e12ex2/Qwen3-1.7B-SigmaRL
+      - HF_MODEL_REVISION=14de223de6eecd6c1b76418f1c09a44cfb156186
+      - HF_HUB_OFFLINE=0
+    volumes:
+      - ./sigmagen/models:/models
+    restart: "no"
+    networks:
+      - elk
+
+  sigmagen:
+    build:
+      context: sigmagen
+      args:
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cu130
+    image: forensic-analyser-sigmagen
+    container_name: forensic-analyser-sigmagen
+    # Served on 8001 so it does not clash with fastapi (8000)
+    command: ["sigmagen", "serve", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    env_file:
+      - ./sigmagen/.env
+    volumes:
+      - ./sigmagen/models:/models:ro
+      # Case folders shared with fastapi; read by POST /generate/case, which writes
+      # output/sigma/ into each case (SIGMAGEN_CASES_DIR, default /data/cases)
+      - ./DataProcessing:/data/cases
+    depends_on:
+      sigmagen-fetch-model-dev:
+        condition: service_completed_successfully
+    # GPU for the local LLM (needs NVIDIA driver + Container Toolkit on the host)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - elk
+
+  grafana:
+    image: grafana/grafana:latest
+    # image: grafana/grafana:9.5.2
+    container_name: grafana
+    ports:
+      - "3030:3000"
+    environment:
+    - GF_INSTALL_PLUGINS=volkovlabs-form-panel,yesoreyeram-infinity-datasource
+    - GF_PANELS_DISABLE_SANITIZE_HTML=true
+    - GF_SERVER_ROOT_URL=https://localhost/
+    - GF_SERVER_DOMAIN=localhost
+    depends_on:
+      - elasticsearch
+    networks:
+      - elk
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources # Yes use in prod
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards # Yes use in prod
+      - ./grafana/provisioning/dashboards-json:/etc/grafana/provisioning/dashboards-json # Yes use in prod
+
+volumes:
+  esdata:
+  grafana-storage:
+
+networks:
+  elk:
